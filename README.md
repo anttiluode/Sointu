@@ -98,6 +98,10 @@ Three kinds of node were tried. **Separate rings**: every wave stays on its own 
 
 Run, after the other parts: `python network.py` (about half a minute), `python network_check.py`, `python figure_network.py`.
 
+## Can the core hold a second note?
+
+SointuAstra grew a PhiWorld core, a bubble of the other vacuum that beats below the vacuum floor √2 and so cannot radiate its main note. The folder [atom](atom/README.md) asks whether that core has a ladder of states. An exact Floquet search over angular channels l = 0 to 4 finds **no bound vibration below the floor**: only the core's own beat (ω ≈ 1.26), its sideways shift and its slow ageing along its own family. The core has one note.
+
 ## What it means, and what it does not
 
 This matches the **family** of the zeta zeros, not the zeros themselves. Many chaotic systems with a time arrow land in the same family, whatever they are made of.
