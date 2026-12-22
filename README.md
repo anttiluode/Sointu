@@ -66,13 +66,44 @@ So the resemblance ends where arithmetic begins: the zeros are stiffer than any 
 
 Run, after the other parts: `python zeros.py` (about a minute), `python long.py`, `python figure_long.py`.
 
+## A flower of prime loops
+
+The next step was to put the primes in. Nine TADS wires, one for each prime p ≤ 23, each frozen at the height φ_p that makes a trip along it take exactly log p, all meeting at one node. Each loop carries a fixed twist (the arrow). The levels solve det(1 − S D(k)) = 0, where D holds the phase along each wire and S says what the node does with an arriving wave.
+
+![The prime-loop network against the zeta zeros](figure_network.png)
+
+Three kinds of node were tried. **Separate rings**: every wave stays on its own loop. **Full junction**: an ordinary meeting of wires (Kirchhoff), mixed in gradually. **Even junction**: every arriving wave goes to every outgoing wire with the same strength (a Fourier matrix). Every node is unitary to 10⁻¹⁵, and each spectrum has about 3,665 levels, within one level of the expected count.
+
+| network | r | number variance at L = 3 / 10 / 30 | loops it spells |
+|---|---:|---|---|
+| separate rings | 0.374 | 2.28 / 2.67 / 2.41 | (independent ladders) |
+| full junction | 0.547 | 1.14 / 1.15 / 0.88 | mostly there-and-back trips: 4, 9, 16, 25 |
+| even junction | 0.524 | 0.52 / 0.56 / 0.51 | primes, with uneven heights; composites weak (15: 0.07, 22: 0.05) |
+| zeta zeros | 0.617 | 0.39 / 0.32 / 0.28 | primes, smooth heights; prime powers weaker; composites exactly 0 |
+
+- **Coupling makes the levels repel, but not as far as the zeros.** With nine loops the best is 0.547, between plain chaos and chaos with an arrow. Small graphs are known to fall short of random-matrix statistics, and star-shaped ones especially (Berkolaiko, Bogomolny and Keating 2001).
+- **Every coupled version stops growing at long range**, like the zeros and unlike the box of atoms. The even junction comes closest: 0.5 against the zeros' 0.3–0.4.
+- **The full junction mostly reflects.** A wave arriving at a node of 18 wire ends is sent straight back with amplitude 1 − 2/18, so the strongest loops are there-and-back trips of length 2 log p, and the network spells squares of primes.
+- **The even junction spells the primes, but unevenly.** Each loop can be travelled in two directions, and the twist makes them interfere, so prime heights come out scattered (13 tallest, 2 and 11 nearly absent) instead of the zeros' smooth curve.
+
+### What this says about the zeros
+
+**The separate rings are exactly the Euler product.** With no coupling the node is the identity, and det(1 − S D(k)) factorises into one term per prime, Π_p (1 − e^{i(k log p + θ_p)})(1 − e^{i(k log p − θ_p)}), the same shape as ζ(s) = Π_p (1 − p^{−s})^{−1}. Its levels are independent ladders and do not repel.
+
+**The zeros keep that independence and still repel.** Their loop spectrum has no composite loops: log 6, log 10 and log 15 are exactly 0, so no loop ever joins two different primes. A network can only get repulsion by mixing its loops, and mixing creates composite loops. In the zeta function the repulsion comes instead from how the primes are spaced relative to each other, which Bogomolny and Keating (1995–96) derived from the Hardy–Littlewood prime-pair conjecture.
+
+**The zeros' loop heights need loss.** In the explicit formula each prime loop carries weight log p / √p, so a wave would have to lose a factor 1/√p each time it goes round. A closed, unitary network cannot do that. With loss the levels become resonances that leak, which is the setting of Connes' picture of the zeros as an absorption spectrum. The minus sign in the explicit formula points the same way.
+
+**A one-by-one comparison is not possible with a fixed network.** The network has 6.12 levels per unit k at every height. The zeros' density grows like log(t/2π)/2π (1.12 per unit near t = 7,000), so no fixed set of loop lengths lines up with them zero by zero.
+
+Run, after the other parts: `python network.py` (about half a minute), `python network_check.py`, `python figure_network.py`.
+
 ## What it means, and what it does not
 
 This matches the **family** of the zeta zeros, not the zeros themselves. Many chaotic systems with a time arrow land in the same family, whatever they are made of.
 Nothing here knows about primes, and nothing here bears on the Riemann hypothesis.
 
-The long-range section shows what would be needed: loops of length log 2, log 3, log 5, one per prime.
-A network of these atoms with such loop lengths, compared with the actual zeros, is the natural next experiment. It has not been done here.
+The flower of prime loops shows what is still missing: repulsion without composite loops, and a loss of 1/√p per turn.
 
 ## Limits
 
@@ -87,6 +118,8 @@ A network of these atoms with such loop lengths, compared with the actual zeros,
 The physics is known; the TADS medium is what is new here, as far as we know. No literature search was done for this repository.
 
 - Riemann (1859): the explicit formula linking zeros and primes. Berry (1985, 1988): the number variance of the zeros saturates, set by the primes.
+- Kottos and Smilansky (1997): quantum graphs and their trace formula. Berkolaiko, Bogomolny and Keating (2001): star graphs fall short of random-matrix statistics.
+- Bogomolny and Keating (1995–96): the zeros' pair correlation from the Hardy–Littlewood prime-pair conjecture. Connes (1999): the zeros as an absorption spectrum.
 - Bohigas, Giannoni and Schmit (1984): chaotic systems have random-matrix spacing.
 - Berry and Robnik (1986): magnetic flux moves a chaotic billiard from GOE to GUE.
 - Montgomery (1973), Dyson, Odlyzko: the zeta zeros and GUE. Berry and Keating (1999): the zeros as a chaotic system with loops of length log p.
@@ -104,6 +137,9 @@ python figure.py
 python zeros.py
 python long.py
 python figure_long.py
+python network.py
+python network_check.py
+python figure_network.py
 ```
 
 The first takes seconds. The others take about a minute each.
