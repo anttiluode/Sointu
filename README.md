@@ -102,6 +102,10 @@ Run, after the other parts: `python network.py` (about half a minute), `python n
 
 SointuAstra grew a PhiWorld core, a bubble of the other vacuum that beats below the vacuum floor √2 and so cannot radiate its main note. The folder [atom](atom/README.md) asks whether that core has a ladder of states. An exact Floquet search over angular channels l = 0 to 4 finds **no bound vibration below the floor**: only the core's own beat (ω ≈ 1.26), its sideways shift and its slow ageing along its own family. The core has one note.
 
+## Two clocks
+
+The folder [clocks](clocks/README.md) places two of these cores side by side, with equal and with different beats. The pull follows their timing (in step attracts, opposite repels, with a range set by the beat), but the timing slips as they meet, and every pair except an exactly synchronised one bounces apart. No pair stayed bound.
+
 ## What it means, and what it does not
 
 This matches the **family** of the zeta zeros, not the zeros themselves. Many chaotic systems with a time arrow land in the same family, whatever they are made of.
