@@ -34,11 +34,11 @@ code{font-size:.92em;background:#f0f1f3;padding:1px 5px;border-radius:4px}
   <span class="kicker">Computational physics · Antti Luode, PerceptionLab</span>
   <h1>Sointu</h1>
   <p class="sub">Finnish: a chord, notes sounding together.</p>
-  <p class="lead">Can a field that slows its own waves produce the spacing of the Riemann zeta zeros, the way Dyson saw heavy nuclei do? And if its lumps are clocks, how do two clocks meet? Seven numerical experiments, each with its code, its limits and what failed.</p>
+  <p class="lead">Can a field that slows its own waves produce the spacing of the Riemann zeta zeros, the way Dyson saw heavy nuclei do? And if its lumps are clocks, how do two clocks meet? Eight numerical experiments, each with its code, its limits and what failed.</p>
   <nav>
     <a href="#crowd">01 Crowd of atoms</a><a href="#long">02 Long range</a><a href="#flower">03 Prime flower</a>
     <a href="#atom">04 One note</a><a href="#clocks">05 Two clocks</a><a href="#inverse">06 Inverse hunt</a>
-    <a href="#qballs">07 Q-balls</a><a href="https://github.com/anttiluode/Sointu">Source on GitHub ↗</a>
+    <a href="#qballs">07 Q-balls</a><a href="#torus">08 Rings</a><a href="https://github.com/anttiluode/Sointu">Source on GitHub ↗</a>
   </nav>
 </header>
 
@@ -103,6 +103,20 @@ code{font-size:.92em;background:#f0f1f3;padding:1px 5px;border-radius:4px}
   </ul>
   <figure><img src="qballs/figure.png" alt="Charge of each ball over time in six pairs" loading="lazy"><figcaption>Charge of each ball in six pairs.</figcaption></figure>
   <a class="more" href="https://github.com/anttiluode/Sointu/tree/main/qballs">Two Q-balls ↗</a>
+</section>
+
+<section id="torus">
+  <span class="kicker">08 · Spinning rings</span>
+  <h2>A ring picks its own size, then breaks</h2>
+  <p>Wind the complex clock once round an axis and the Q-ball becomes a ring with a vortex line through its hole, carrying spin J = nQ. The tension of the tube pulls it in, the winding and the charge push it out, and each winding and charge has exactly one ring.</p>
+  <ul>
+    <li>Started at radius 2, 3, 4.35, 6, 9 or 13, every winding-1 ring settles at about 4.6 by itself, with no wall.</li>
+    <li>Each winding needs a minimum charge (about 270, 550 and 900 for windings 1, 2 and 3).</li>
+    <li>In full 3D, 1% noise grows round the ring. Within about 25 turns it pinches into two (winding 1) or three (winding 3) balls, which fly off carrying the spin.</li>
+    <li>Concentric rings do not make shells: the same winding merges into one fat ring, different windings shatter.</li>
+  </ul>
+  <figure><img src="torus/figure.png" alt="Ring radius over time from different starts, the map of rings, and the 3D breakup" loading="lazy"><figcaption>Rings choose their radius (A to D); in 3D they break (E, F).</figcaption></figure>
+  <a class="more" href="https://github.com/anttiluode/Sointu/tree/main/torus">Spinning rings ↗</a>
 </section>
 
 <div class="note"><strong>What it is and is not.</strong> These are classical field simulations on grids, in simulation units. They show what such media can and cannot do. They prove nothing about the Riemann hypothesis or about real particles, and each folder lists its limits.</div>

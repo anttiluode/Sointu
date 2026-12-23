@@ -116,6 +116,10 @@ The folder [inverse](inverse/README.md) solves backwards from the first 200 zero
 
 The folder [qballs](qballs/README.md) makes the clock complex, so its beat becomes a conserved charge. The clocks then behave as particles. Charge flows toward the slower clock. Equal clocks fuse in phase, repel at opposite phase, and trade charge in between. A ball and an antiball pass through each other, and a ball evaporates only when pushed past E/Q = 1.
 
+## Spinning rings
+
+The folder [torus](torus/README.md) winds the complex clock round an axis, so a Q-ball becomes a ring with a vortex through its hole and spin J = nQ. Each winding and charge has one ring, and in real time every start (radius 2 to 13) settles to that radius, with no wall: the tension pulls in and the spin pushes out. In full 3D, though, every ring pinches into balls within about 25 turns, and the spin leaves as their orbital motion. Concentric rings merge or shatter instead of forming shells.
+
 ## What it means, and what it does not
 
 This matches the **family** of the zeta zeros, not the zeros themselves. Many chaotic systems with a time arrow land in the same family, whatever they are made of.

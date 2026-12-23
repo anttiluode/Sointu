@@ -1,0 +1,107 @@
+# Torus: do spinning rings pick their own size?
+
+Antti's question: a torus in the field, with no wall around it. What stops it growing, and what stops it
+shrinking? The idea that came out of the talk was a ring under tension (which pulls it smaller) carrying a
+circulation (which pushes it bigger), so that it settles at a radius it chooses for itself. In physics the
+nearest known objects are spinning Q-balls and vortons.
+
+The field is the complex PhiWorld one from `qballs/` (Gemini's Q-ball preset, mass 1):
+
+    phi_tt = lap(phi) - (1 - 1.2|phi|^2 + 0.35|phi|^4) phi
+
+A **wound ring** is `phi = f(rho, z) e^{i(w t + n theta)}`, where theta is the angle round the z axis. For
+n >= 1 the field has to vanish on the axis, so the lump becomes a ring with a vortex line through its hole.
+Its spin is exactly **J = n Q**, so angular momentum comes in units of the charge.
+
+## What was done
+
+| file | what it does |
+|---|---|
+| `profile.py` | For a given charge Q and winding n, finds the ring of lowest energy. At fixed Q, `w = Q / int f^2`, so the energy `E[f] = Q^2/2N + 1/2 int(|grad f|^2 + n^2 f^2/rho^2 + U)` is minimised with no constraint (L-BFGS with the exact gradient). Check: n = 0, Q = 147.1 gives w = 0.7996 and E/Q = 0.936, matching the shooting values in `qballs/` (0.800 and 0.937). |
+| `scan.py` | Maps the rings for n = 0..3 and Q from 6000 down until the ring stops being bound. Output: `rings.json`. |
+| `evolve.py` | Real time with axial symmetry. The same charge and winding are started as crude Gaussian rings at very different radii. Nothing is damped except a sponge at the edge. |
+| `ring3d.py` | Full 3D Cartesian, no symmetry imposed. The exact ring plus 1% noise; tracks how lopsided the charge gets round the ring (`c_m` for m = 1..6). |
+| `shells.py` | Full 3D, two concentric rings: a winding-1 ring inside a winding-3 ring, and as a control a winding-1 ring inside another winding-1 ring. |
+| `analyse.py`, `figure.py` | Writes `results.json` and `figure.png`. |
+
+![figure](figure.png)
+
+## Results
+
+**1. Each (winding, charge) has exactly one ring, and its radius is chosen, not imposed.** Starting the
+search from R0 = 3, 6 or 10 gives the same answer every time. The ring is a thick tube of Q-matter
+(|phi| ≈ 1.65 inside). The radius grows with charge and winding:
+
+| n | Q | radius | thickness | w | E/Q |
+|---|---|---|---|---|---|
+| 1 | 450 | 3.8 | 1.4 | 0.79 | 0.956 |
+| 1 | 1200 | 4.8 | 1.6 | 0.69 | 0.813 |
+| 1 | 6000 | 7.6 | 2.4 | 0.59 | 0.660 |
+| 2 | 1200 | 6.6 | 1.4 | 0.74 | 0.897 |
+| 2 | 6000 | 9.9 | 2.3 | 0.62 | 0.705 |
+| 3 | 1600 | 9.2 | 1.5 | 0.76 | 0.913 |
+| 3 | 6000 | 12.5 | 2.1 | 0.64 | 0.741 |
+
+There is a **minimum charge for each winding**: about 270 for n = 1, 550 for n = 2 and 900 for n = 3. Below
+it the ring dissolves into waves. Rings with E/Q < 1 cannot fall apart into free quanta (filled dots in
+panel C). A wound ring always costs more energy than a plain Q-ball of the same charge, and the difference
+is the price of the spin.
+
+**2. In real time, every winding-1 ring finds that radius by itself (panel A).** Six starts of charge 1200,
+at radius 2, 3, 4.35, 6, 9 and 13, all ring down to 4.4–4.7. Each matches the stationary ring of the charge
+it kept, to within 0.1. Starting far off just means more charge is shed as radiation (up to 31%) on the way
+in. With charge 500 it is the same story: 3.87, 3.90, 3.94. This is the self-selected length scale with no
+wall that the talk asked about. The "wall" is the balance in E(R): the tube's surface and Q-matter cost
+pull it in, while the winding n²/ρ² and the charge push it out.
+
+Rings with winding 2 and 3 average to their stationary radius too, but after 800 time units they are still
+breathing by ±1.5–2.5 (panel B). The breathing mode radiates only slowly.
+
+**3. In full 3D, every ring breaks (panels E, F).** With axial symmetry the rings are fine. Without it,
+1% noise grows exponentially round the ring:
+
+| n | first mode to grow | e-folding time | 10% lopsided at | then |
+|---|---|---|---|---|
+| 1 | m = 2 | ≈ 40 | t ≈ 250 | pinches into two Q-balls, which fly apart along the tangent and carry the spin away |
+| 2 | m = 2 | ≈ 25 | t ≈ 180 | breaks into a lumpy main ball and a small one |
+| 3 | m = 3 | ≈ 30 | t ≈ 160 | breaks into three balls, then chaos |
+
+One rotation of the field takes about 9 time units, so a ring lives about 25 turns. Windings 2 and 3 break sooner
+than winding 1. Winding 1 splits in two, winding 3 in three. Charge
+and angular momentum are both conserved, so the ring cannot become one still ball: the spin J = nQ has to go
+somewhere, and it leaves as orbital motion of the pieces. That is the outcome energy favours, since the
+pieces are plain Q-balls, which are cheaper per unit of charge.
+
+**4. Concentric rings do not form shells.** A winding-1 ring inside a winding-3 ring breaks at once (by
+t ≈ 75). Where their tails overlap, e^{iθ} and e^{3iθ} interfere as cos 2θ, so the pair is born lopsided.
+It ends as two Q-balls of about 500 each, still circling each other slowly at t = 600. Two rings of the same
+winding instead **merge into one fat ring** of charge about 4500. That ring keeps breathing, passing charge
+inward and outward, and is still nearly round at t = 600 (lopsided 8% and growing slowly). Fatter rings
+break more slowly.
+
+## What it means, and what it does not
+
+- **Yes:** a field with only a conserved charge and a winding does select its own particle size, and the
+  dynamics finds it from any start. The tension and circulation picture is right, quantitatively, in this
+  model.
+- **No:** the circulation that sets the size also tears the ring apart. A spinning ring with one field is
+  only a long-lived state (about 25 turns), not a particle. This matches the general lore on spinning
+  Q-balls as far as I know: the non-spinning ball is the ground state of each charge, and spinning ones
+  decay into it.
+- **No shells:** nested rings either merge (same winding) or shatter (different windings). Nothing here
+  behaves like "the inner place is taken, so the next one opens". That needs exclusion, which classical
+  bosonic fields do not have (spin ½, the 720° objects).
+- **What could hold a ring together** is the next experiment, and there are two known candidates. (a) Gauge
+  the phase (U(1) links). The spinning charge is then a current loop with its own magnetic field, and the
+  flux threading the hole is quantised and topological, so the ring cannot pinch without cutting it. That is
+  the vorton idea. (b) Add a second field for the ring's core: a real vorton, a loop of string that carries
+  current.
+
+## Run it
+
+    python profile.py      # quick checks and a small table
+    python scan.py         # the map (2 min) -> rings.json
+    python evolve.py       # axisymmetric real time (1 min) -> runs/ax_*
+    python ring3d.py       # full 3D (about 20 min) -> runs/r3_*
+    python shells.py       # concentric rings, full 3D (about 20 min) -> runs/sh_*
+    python analyse.py; python figure.py

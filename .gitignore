@@ -3,3 +3,4 @@ clocks/runs/
 inverse/*.npz
 inverse/*.npy
 qballs/runs/
+torus/runs/
