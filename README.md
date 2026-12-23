@@ -118,7 +118,7 @@ The folder [qballs](qballs/README.md) makes the clock complex, so its beat becom
 
 ## Spinning rings
 
-The folder [torus](torus/README.md) winds the complex clock round an axis, so a Q-ball becomes a ring with a vortex through its hole and spin J = nQ. Each winding and charge has one ring, and in real time every start (radius 2 to 13) settles to that radius, with no wall: the tension pulls in and the spin pushes out. In full 3D a plain ring pinches into balls within about 25 turns. With self-lensing (waves slower where the field is large, as in TorusAstra), the pinching stops above T ≈ 0.075, and the ring lasts at least 170 turns unless kicked hard. Concentric rings merge or shatter instead of forming shells.
+The folder [torus](torus/README.md) winds the complex clock round an axis, so a Q-ball becomes a ring with a vortex through its hole and spin J = nQ. Each winding and charge has one ring, and in real time every start (radius 2 to 13) settles to that radius, with no wall: the tension pulls in and the spin pushes out. In full 3D a plain ring pinches into balls within about 25 turns. With self-lensing (waves slower where the field is large, as in TorusAstra), the exact eigenvalues show the pinching instability switching off at T ≈ 0.032 through a Krein collision. Above that the ring is linearly stable, though a hard kick still breaks it. Concentric rings merge or shatter instead of forming shells.
 
 ## What it means, and what it does not
 

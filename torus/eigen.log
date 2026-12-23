@@ -1,0 +1,18 @@
+D:\anttiluode\Sointu\torus\eigen.py:82: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:823.)
+  return float(E), g.numpy().ravel()
+T 0.0000  w 0.6868  R 4.80  residual 9.9e-07  m=2 even: +0.02285 +- 0.0773i  (186s)
+T 0.0100  w 0.6853  R 4.78  residual 1.8e-06  m=2 even: +0.01867 +- 0.0759i  (186s)
+T 0.0200  w 0.6839  R 4.77  residual 5.4e-07  m=2 even: +0.01357 +- 0.0745i  (184s)
+T 0.0300  w 0.6825  R 4.76  residual 8.2e-07  m=2 even: +0.00534 +- 0.0732i  (178s)
+T 0.0350  w 0.6818  R 4.75  residual 1.3e-06  m=2 even: +0.00000 +- 6.8141i  (192s)
+T 0.0375  w 0.6815  R 4.75  residual 1.9e-06  m=2 even: +0.00000 +- 5.9896i  (187s)
+T 0.0400  w 0.6812  R 4.74  residual 9.0e-07  m=2 even: +0.00000 +- 6.8559i  (214s)
+T 0.0450  w 0.6805  R 4.74  residual 1.3e-06  m=2 even: +0.00000 +- 6.2378i  (196s)
+T 0.0500  w 0.6799  R 4.73  residual 9.2e-07  m=2 even: +0.00000 +- 5.7021i  (189s)
+T 0.1000  w 0.6739  R 4.67  residual 1.7e-06  m=2 even: +0.00000 +- 6.9382i  (188s)
+T 0: m0e: +0.00002  m1e: +0.00000  m1o: +0.00000  m2o: +0.00000  m3e: +0.00000  m3o: +0.00000  m4e: +0.00000  m4o: +0.00000
+T 0.04: m0e: +0.00000  m1e: +0.00000  m1o: +0.00000  m2o: +0.00000  m3e: +0.00000  m3o: +0.00000  m4e: +0.00000  m4o: +0.00000
+T 0.1: m0e: +0.00002  m1e: +0.00000  m1o: +0.00000  m2o: +0.00000  m3e: +0.00000  m3o: +0.00000  m4e: +0.00000  m4o: +0.00000
+fine h=0.3  T 0.035: m=2 even +0.00000 +- 7.8355i
+fine h=0.3  T 0.04: m=2 even +0.00000 +- 22.1648i

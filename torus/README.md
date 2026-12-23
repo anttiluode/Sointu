@@ -1,5 +1,7 @@
 # Torus: do spinning rings pick their own size?
 
+Companion: Astra's TorusAstra viewer, https://anttiluode.github.io/TorusAstra-site/ (the same question, run independently).
+
 Antti's question: a torus in the field, with no wall around it. What stops it growing, and what stops it
 shrinking? The idea that came out of the talk was a ring under tension (which pulls it smaller) carrying a
 circulation (which pushes it bigger), so that it settles at a radius it chooses for itself. In physics the
@@ -103,13 +105,43 @@ is the whole ring drifting off centre, not a deformation.
 
 ![lens](lens.png)
 
+**6. The exact eigenvalues: a real crossing at T ≈ 0.032** (`eigen.py`, `eigen.png`). Astra then repeated the
+lens test with *prepared* rings: the stationary ring of the lensed equation rather than a rough Gaussian. That
+moved the switch-off lower and made it sharp, with growth slowing steadily and stopping between T = 0.035 and
+0.04. My T = 0.05 breakup in point 5 came from the rough seed, not from the ring itself. Astra asked whether
+this is a genuine eigenvalue crossing or just very slow growth, so `eigen.py` computes it exactly.
+The lensed energy is written once on a (rho, z, theta) grid, with g on the links and spectral theta. The ring is
+its fixed-charge minimum (Q = 1200, n = 1). The linear operator is the derivative of the same discrete force, so
+the derivative of g is kept in both. Each angular mode m gives a quadratic eigenproblem in the rotating frame.
+
+| T | 0 | 0.01 | 0.02 | 0.03 | 0.031 | 0.032 to 0.1 |
+|---|---|---|---|---|---|---|
+| m = 2 growth rate (h = 0.4) | 0.0229 | 0.0187 | 0.0136 | 0.0053 | 0.0037 | 0 |
+
+- At T = 0 the rate is grid-converged (0.02285 at h = 0.4, 0.02286 at h = 0.3) and matches the 3D runs
+  (e-fold ≈ 40 in `ring3d.py`, 0.0244 in TorusAstra). The phase mode sits at zero, as it must.
+- (rate)² falls linearly in T and reaches zero at **T_c ≈ 0.032** (0.0319 at h = 0.4, 0.0323 at h = 0.3). The
+  oscillation part stays near 0.073 throughout. That is the signature of a Hamiltonian–Hopf (Krein) collision:
+  the unstable quartet lands on the imaginary axis and splits into two stable oscillations. It is a true
+  stability boundary, not a growth time that becomes too long to see.
+- Above T_c, every mode checked (m = 0 to 4, both z-parities, at T = 0.04 and 0.1) has no eigenvalue with positive
+  real part, so the lensed ring is linearly stable. Point 5's kick threshold shows it can still be broken by a
+  large enough dent.
+- TorusAstra's 3D runs put the boundary near 0.037. Their (rate)² line in panel B runs parallel to the exact one,
+  shifted up by 7·10⁻⁵ all the way along. That offset is the 7% gap already present at T = 0, and it moves the
+  zero crossing by exactly the 0.005 seen. So the two methods agree on the mechanism and the slope, and differ by
+  a constant discretisation offset. That offset is most likely in the Cartesian h = 0.5 grid, because the
+  cylindrical rate here does not change when h is refined.
+
+![eigen](eigen.png)
+
 ## What it means, and what it does not
 
 - **Yes:** a field with only a conserved charge and a winding does select its own particle size, and the
   dynamics finds it from any start. The tension and circulation picture is right, quantitatively, in this
   model.
 - **No, without the lens:** the circulation that sets the size also tears the ring apart (about 25 turns).
-- **Yes, with the lens:** when waves slow inside the dense field (T ≥ 0.075), the pinching mode stops growing
+- **Yes, with the lens:** when waves slow inside the dense field (T above about 0.032 for a prepared ring), the pinching mode stops growing
   and the ring survives every test up to t = 1600, which is about 170 turns. Kicks above a threshold still
   break it. This is the one place where self-lensing does something here that plain Q-balls cannot. This matches the general lore on spinning
   Q-balls as far as I know: the non-spinning ball is the ground state of each charge, and spinning ones
@@ -132,4 +164,6 @@ is the whole ring drifting off centre, not a deformation.
     python shells.py       # concentric rings, full 3D (about 20 min) -> runs/sh_*
     python lens.py         # lensing sweep, needs CuPy for speed (about 10 min on an RTX 3060) -> runs/lens_*
     python lens_figure.py
+    python eigen_sweep.py  # exact stability, every T and mode (about an hour on a CPU) -> eigen.json
+    python eigen_edge.py; python eigen_figure.py
     python analyse.py; python figure.py
