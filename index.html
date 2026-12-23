@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sointu · Slowed time, zeta zeros and clocks</title>
+<meta name="description" content="Numerical experiments: TADS atoms, the Riemann zeta zeros, oscillon clocks and Q-balls.">
+<style>
+:root{--ink:#1b1d21;--soft:#5d636b;--line:#e3e6ea;--accent:#1f6fd1;--bg:#fbfbf9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Segoe UI",system-ui,-apple-system,sans-serif}
+main{max-width:1040px;margin:auto;padding:56px 24px 80px}
+header{border-bottom:1px solid var(--line);padding-bottom:28px;margin-bottom:12px}
+.kicker{font-size:13px;letter-spacing:.16em;color:var(--soft);text-transform:uppercase}
+h1{font-size:clamp(44px,8vw,86px);line-height:1;margin:.15em 0 .1em;letter-spacing:-.02em}
+.sub{font-style:italic;color:var(--soft);margin:0 0 18px}
+.lead{font-size:20px;max-width:760px}
+nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:20px;font-size:15px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+section{padding:44px 0 36px;border-bottom:1px solid var(--line)}
+section .kicker{display:block;margin-bottom:6px}
+h2{font-size:28px;line-height:1.2;margin:0 0 12px;letter-spacing:-.01em}
+p{max-width:780px;margin:0 0 14px}
+ul{max-width:780px;padding-left:22px;margin:0 0 14px}li{margin:4px 0}
+figure{margin:22px 0 10px}
+figure img{width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff}
+figcaption{font-size:14px;color:var(--soft);margin-top:6px}
+.more{font-size:15px}
+.note{background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:14px 18px;max-width:780px;margin:18px 0}
+footer{padding-top:28px;font-size:14px;color:var(--soft)}
+code{font-size:.92em;background:#f0f1f3;padding:1px 5px;border-radius:4px}
+</style>
+<main>
+<header>
+  <span class="kicker">Computational physics · Antti Luode, PerceptionLab</span>
+  <h1>Sointu</h1>
+  <p class="sub">Finnish: a chord, notes sounding together.</p>
+  <p class="lead">Can a field that slows its own waves produce the spacing of the Riemann zeta zeros, the way Dyson saw heavy nuclei do? And if its lumps are clocks, how do two clocks meet? Seven numerical experiments, each with its code, its limits and what failed.</p>
+  <nav>
+    <a href="#crowd">01 Crowd of atoms</a><a href="#long">02 Long range</a><a href="#flower">03 Prime flower</a>
+    <a href="#atom">04 One note</a><a href="#clocks">05 Two clocks</a><a href="#inverse">06 Inverse hunt</a>
+    <a href="#qballs">07 Q-balls</a><a href="https://github.com/anttiluode/Sointu">Source on GitHub ↗</a>
+  </nav>
+</header>
+
+<section id="crowd">
+  <span class="kicker">01 · Level spacing</span>
+  <h2>A crowd of twisted atoms spaces its notes like the zeros</h2>
+  <p>A TADS atom is a place where the field stands high, so waves run slowly: c² = 1/(1 + 5φ²). One atom rings like a random list of notes (gap ratio r = 0.389). Eight atoms ring like chaos (0.530). Give each atom a small twist of phase, which breaks time reversal like a magnetic field, and the crowd reaches r = 0.603. That is the value for random matrices with a time arrow, the statistics of the zeta zeros (0.617 for zeros 1000–1499).</p>
+  <ul><li>It takes both: a twist does nothing for one round atom, and a crowd without a twist stops at the middle value.</li>
+  <li>A tenth of a turn per atom is enough. A grid 1.5 times finer gives the same values.</li></ul>
+  <figure><img src="figure.png" alt="Eight frozen atoms and the gap-ratio score of each system" loading="lazy"><figcaption>Frozen atoms and how strongly each system's levels keep apart.</figcaption></figure>
+  <a class="more" href="https://github.com/anttiluode/Sointu#results">Full table ↗</a>
+</section>
+
+<section id="long">
+  <span class="kicker">02 · Long range</span>
+  <h2>Where the resemblance breaks: the zeros know the primes</h2>
+  <p>Neighbouring gaps look alike in every chaotic system with a time arrow; the long range does not. 4,458 zeros between heights 5,000 and 9,000 were computed with the Riemann–Siegel formula. Their ripples correlate 0.978 with the prime sum, with a peak at every prime power up to 23. The atoms have none of that structure, and grow looser at long range.</p>
+  <figure><img src="figure_long.png" alt="Number variance and length spectrum of the zeta zeros against the atoms" loading="lazy"><figcaption>Number variance and the length spectrum.</figcaption></figure>
+</section>
+
+<section id="flower">
+  <span class="kicker">03 · Prime loops</span>
+  <h2>A flower of loops of length log 2, log 3, log 5 …</h2>
+  <p>Nine TADS wires, one per prime up to 23, each frozen so a trip along it takes log p, all meeting at one node. Separate rings are exactly the Euler product, and their levels do not repel (r = 0.374). Joining them makes them repel (0.547), but only by creating composite loops, which the zeros never have: their loop heights at log 6, log 10 and log 15 are exactly 0. The zeros keep the primes independent and still repel.</p>
+  <figure><img src="figure_network.png" alt="The prime-loop network compared with the zeta zeros" loading="lazy"><figcaption>Three kinds of node against the zeros.</figcaption></figure>
+</section>
+
+<section id="atom">
+  <span class="kicker">04 · Bound states</span>
+  <h2>The PhiWorld core holds one note</h2>
+  <p>A PhiWorld core (an oscillon) beats below the vacuum floor √2, so it cannot radiate its main note. An exact Floquet search over angular channels l = 0 to 4 asked whether it has a ladder of states, as an atom would. It does not: only its own beat (ω ≈ 1.26), its sideways shift and its slow ageing.</p>
+  <a class="more" href="https://github.com/anttiluode/Sointu/tree/main/atom">Floquet search ↗</a>
+</section>
+
+<section id="clocks">
+  <span class="kicker">05 · Two clocks</span>
+  <h2>The pull follows the timing, but the timing slips</h2>
+  <p>Two cores side by side, in 3D: in step they attract, opposite they repel, with a range set by the beat. Clocks with very different beats feel each other little on average. But as two cores meet they trade energy, the faster becomes the slower, the relative phase slips through opposite, and they bounce apart. Only an exactly synchronised pair merged; no pair stayed bound.</p>
+  <figure><img src="clocks/figure.png" alt="Distance and relative phase of five pairs of cores over 600 time units" loading="lazy"><figcaption>Distance and relative phase of five pairs.</figcaption></figure>
+  <a class="more" href="https://github.com/anttiluode/Sointu/tree/main/clocks">Two clocks ↗</a>
+</section>
+
+<section id="inverse">
+  <span class="kicker">06 · Inverse spectral problem</span>
+  <h2>Solving backwards from the zeros</h2>
+  <p>Instead of building a medium and checking whether it rings at the zeros, take the first 200 zeros and solve for the 1D medium that must ring at them. It exists and is easy to find (worst note off by 2 × 10⁻⁶), but it looks just like one fitted to random-matrix notes. The primes, clear in the zeros' own staircase, do not appear in its shape. If a medium makes the primes, they come from its loops, not from the shape of a single line.</p>
+  <figure><img src="inverse/figure.png" alt="Reconstructed media and their spectra, showing prime lines in the notes but not in the medium" loading="lazy"><figcaption>The media, and where the prime lines are and are not.</figcaption></figure>
+  <a class="more" href="https://github.com/anttiluode/Sointu/tree/main/inverse">Inverse hunt ↗</a>
+</section>
+
+<section id="qballs">
+  <span class="kicker">07 · Complex clocks</span>
+  <h2>A conserved charge turns clocks into particles</h2>
+  <p>Make the field complex and a clock's beat becomes a rotation carrying a conserved charge Q, which stayed constant to five digits. A ball with E/Q below 1 cannot break into radiation, so it is permanent, and its charge sets its clock.</p>
+  <ul>
+    <li>Opposite phase: they repel and not one unit of charge moves.</li>
+    <li>In phase: they fuse into one ball, shedding 17% of the charge.</li>
+    <li>Between: charge flows from the leading ball to the lagging one, and both clocks reset.</li>
+    <li>Charge always flows toward the slower clock, the bigger ball.</li>
+    <li>A ball and an antiball pass through each other, each losing 38%.</li>
+    <li>A ball pushed past E/Q = 1 evaporates.</li>
+  </ul>
+  <figure><img src="qballs/figure.png" alt="Charge of each ball over time in six pairs" loading="lazy"><figcaption>Charge of each ball in six pairs.</figcaption></figure>
+  <a class="more" href="https://github.com/anttiluode/Sointu/tree/main/qballs">Two Q-balls ↗</a>
+</section>
+
+<div class="note"><strong>What it is and is not.</strong> These are classical field simulations on grids, in simulation units. They show what such media can and cannot do. They prove nothing about the Riemann hypothesis or about real particles, and each folder lists its limits.</div>
+
+<footer>MIT licence © 2026 Antti Luode · Built with Claude · Companion experiments: <a href="https://github.com/anttiluode/SointuAstra-site">SointuAstra</a></footer>
+</main>
+</html>

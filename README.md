@@ -2,6 +2,8 @@
 
 *Finnish: a chord, notes sounding together.*
 
+Gallery: https://anttiluode.github.io/Sointu/
+
 **One TADS atom rings like a random list of notes. A crowd of them, each with a twist, spaces its notes like the zeros of the Riemann zeta function.**
 
 ![Eight frozen atoms, and how strongly the levels of each system keep apart](figure.png)
