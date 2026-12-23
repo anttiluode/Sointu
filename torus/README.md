@@ -105,33 +105,38 @@ is the whole ring drifting off centre, not a deformation.
 
 ![lens](lens.png)
 
-**6. The exact eigenvalues: a real crossing at T ≈ 0.032** (`eigen.py`, `eigen.png`). Astra then repeated the
+**6. The exact eigenvalues: a real crossing near T ≈ 0.037** (`eigen.py`, `eigen.png`). Astra then repeated the
 lens test with *prepared* rings: the stationary ring of the lensed equation rather than a rough Gaussian. That
 moved the switch-off lower and made it sharp, with growth slowing steadily and stopping between T = 0.035 and
 0.04. My T = 0.05 breakup in point 5 came from the rough seed, not from the ring itself. Astra asked whether
 this is a genuine eigenvalue crossing or just very slow growth, so `eigen.py` computes it exactly.
 The lensed energy is written once on a (rho, z, theta) grid, with g on the links and spectral theta. The ring is
 its fixed-charge minimum (Q = 1200, n = 1). The linear operator is the derivative of the same discrete force, so
-the derivative of g is kept in both. Each angular mode m gives a quadratic eigenproblem in the rotating frame.
+the derivative of g is kept in both. Each angular mode m gives a quadratic eigenproblem in the rotating frame
+(dense at h = 0.4, sparse shift-invert at h = 0.3 and 0.2 in the box rho < 16, |z| < 10).
 
-| T | 0 | 0.01 | 0.02 | 0.03 | 0.031 | 0.032 to 0.1 |
-|---|---|---|---|---|---|---|
-| m = 2 growth rate (h = 0.4) | 0.0229 | 0.0187 | 0.0136 | 0.0053 | 0.0037 | 0 |
+| m = 2 growth rate | T = 0 | 0.03 | 0.035 | 0.0375 to 0.1 | crossing T_c |
+|---|---|---|---|---|---|
+| h = 0.4 | 0.0229 | 0.0053 | 0 | 0 | ≈ 0.032 |
+| h = 0.3 | 0.0236 | 0.0081 | 0 | 0 | ≈ 0.034 |
+| h = 0.2 | 0.0241 | 0.0096 | 0.0043 | 0 | ≈ 0.036 |
+| TorusAstra, 3D Cartesian runs | 0.0244 | 0.0103 | 0.0057 | 0 at 0.04 | 0.035 to 0.04 |
 
-- At T = 0 the rate is grid-converged (0.02285 at h = 0.4, 0.02286 at h = 0.3) and matches the 3D runs
-  (e-fold ≈ 40 in `ring3d.py`, 0.0244 in TorusAstra). The phase mode sits at zero, as it must.
-- (rate)² falls linearly in T and reaches zero at **T_c ≈ 0.032** (0.0319 at h = 0.4, 0.0323 at h = 0.3). The
-  oscillation part stays near 0.073 throughout. That is the signature of a Hamiltonian–Hopf (Krein) collision:
-  the unstable quartet lands on the imaginary axis and splits into two stable oscillations. It is a true
-  stability boundary, not a growth time that becomes too long to see.
-- Above T_c, every mode checked (m = 0 to 4, both z-parities, at T = 0.04 and 0.1) has no eigenvalue with positive
-  real part, so the lensed ring is linearly stable. Point 5's kick threshold shows it can still be broken by a
-  large enough dent.
-- TorusAstra's 3D runs put the boundary near 0.037. Their (rate)² line in panel B runs parallel to the exact one,
-  shifted up by 7·10⁻⁵ all the way along. That offset is the 7% gap already present at T = 0, and it moves the
-  zero crossing by exactly the 0.005 seen. So the two methods agree on the mechanism and the slope, and differ by
-  a constant discretisation offset. That offset is most likely in the Cartesian h = 0.5 grid, because the
-  cylindrical rate here does not change when h is refined.
+- On every grid, (rate)² falls roughly linearly in T to zero, while the oscillation part stays near 0.073. That
+  is the signature of a Hamiltonian–Hopf (Krein) collision: the unstable quartet lands on the imaginary axis and
+  becomes two stable oscillations. So the lens gives a true stability boundary, not a growth time that becomes
+  too long to see.
+- **Where** the boundary sits depends on the grid: 0.032, 0.034, 0.036 as h goes 0.4, 0.3, 0.2. The T = 0 rate
+  converges toward about 0.0246, and Astra's independent Cartesian rate (0.0243–0.0244 at h = 0.5 to 1/3) and
+  independent cylindrical solver agree with these numbers to all digits. The h = 0.2 line in panel B lies on
+  Astra's 3D measurements. The continuum crossing is therefore around **T_c ≈ 0.037**, uncertain in the third
+  digit.
+- An earlier version of this section said T_c ≈ 0.032 with the T = 0 rate "grid-converged". That was wrong. The
+  h = 0.3 check had been run in a truncated box (rho < 13.5, |z| < 7.5), which happened to cancel the grid
+  error. Astra caught it.
+- Above the crossing (checked at T = 0.04 and 0.1 on the h = 0.4 grid, m = 0 to 4, both z-parities), no mode
+  grows: the lensed ring is linearly stable. Point 5's kick threshold shows it can still be broken by a large
+  enough dent.
 
 ![eigen](eigen.png)
 
@@ -141,7 +146,7 @@ the derivative of g is kept in both. Each angular mode m gives a quadratic eigen
   dynamics finds it from any start. The tension and circulation picture is right, quantitatively, in this
   model.
 - **No, without the lens:** the circulation that sets the size also tears the ring apart (about 25 turns).
-- **Yes, with the lens:** when waves slow inside the dense field (T above about 0.032 for a prepared ring), the pinching mode stops growing
+- **Yes, with the lens:** when waves slow inside the dense field (T above about 0.037 for a prepared ring), the pinching mode stops growing
   and the ring survives every test up to t = 1600, which is about 170 turns. Kicks above a threshold still
   break it. This is the one place where self-lensing does something here that plain Q-balls cannot. This matches the general lore on spinning
   Q-balls as far as I know: the non-spinning ball is the ground state of each charge, and spinning ones

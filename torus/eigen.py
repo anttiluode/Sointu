@@ -145,3 +145,35 @@ if __name__ == "__main__":
         json.dump(sorted(out, key=lambda o: o["T"]), open("eigen.json", "w"), indent=1)
         print(f"T {T:.4f}  w {st['w']:.4f}  R {st['R']:.2f}  residual {st['residual']:.1e}  ({time.time() - t0:.0f}s)  max Re(lambda): " +
               "  ".join(f"m{k}: {row[k][0]:+.5f}" for k in row if k.startswith("m")), flush=True)
+
+
+def sparse_K(r, m, parity=+1):
+    """Same as Ring.matrix, stored sparse (each column touches only a stencil), for fine grids."""
+    import scipy.sparse as sp
+    Nr, Nz = len(r.rho), len(r.z); K0 = Nz // 2
+    zs = list(range(K0, Nz)) if parity > 0 else list(range(K0 + 1, Nz))
+    comps = 4; P = Nr * len(zs); M = P * comps
+    F = r.f[:, :, None].expand(Nr, Nz, NTH).to(torch.complex128).contiguous()
+    ep, em = torch.exp(1j * m * r.th), torch.exp(-1j * m * r.th); eps = 1e-5
+    rows, cols, vals = [], [], []
+    idx = [(j, zs[k]) for j in range(Nr) for k in range(len(zs))]
+    for col in range(M):
+        p, c = divmod(col, comps); j, kz = idx[p]
+        pat = [1, 1j, 1, 1j][c] * (ep if c < 2 else em)
+        v = torch.zeros(Nr, Nz, NTH, dtype=torch.complex128); v[j, kz] = pat; mir = Nz - 1 - kz
+        if mir != kz: v[j, mir] = parity * pat
+        jv = (r.S(F + eps * v) - r.S(F - eps * v)) / (2 * eps)
+        A = (jv * em).mean(2)[:, zs].reshape(-1); B = (jv * ep).mean(2)[:, zs].reshape(-1)
+        cv = torch.stack([A.real, A.imag, B.real, B.imag], 1).reshape(-1).numpy()
+        nz = np.nonzero(np.abs(cv) > 1e-9 * np.abs(cv).max())[0]
+        rows += list(nz); cols += [col] * len(nz); vals += list(cv[nz])
+    return sp.csr_matrix((vals, (rows, cols)), shape=(M, M))
+
+
+def rate_near(r, m=2, parity=+1, sigma=.024 + .077j, k=6):
+    """growth rate of the eigenvalue nearest sigma (shift-invert); returns the eigenvalues found"""
+    import scipy.sparse as sp, scipy.sparse.linalg as sla
+    K = sparse_K(r, m, parity); M = K.shape[0]; w = r.w
+    Ii = sp.kron(sp.eye(M // 4), sp.csr_matrix(np.array([[0, -1, 0, 0], [1, 0, 0, 0], [0, 0, 0, -1], [0, 0, 1, 0]], float)))
+    A = sp.bmat([[None, sp.eye(M)], [K + w * w * sp.eye(M), -2 * w * Ii]]).tocsc()
+    return sla.eigs(A.astype(complex), k=k, sigma=sigma, return_eigenvectors=False)
