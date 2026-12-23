@@ -79,13 +79,39 @@ winding instead **merge into one fat ring** of charge about 4500. That ring keep
 inward and outward, and is still nearly round at t = 600 (lopsided 8% and growing slowly). Fatter rings
 break more slowly.
 
+**5. Self-lensing holds the ring together** (`lens.py`, `lens.png`). TorusAstra (Astra, on the same question) kept
+winding-1 rings to t = 1600 using a field whose waves slow where the field is large: gradient energy
+`1/2 g(s)|grad q|^2` with `g = 1/(1 + T s)`. That is best.py's lensing written from an energy, so nothing is
+pumped in. TorusAstra's own run without the lens split by t = 120. To find out why, `lens.py` uses TorusAstra's
+grid and seed (96³, h = 0.5, Q = 1200, R = 6) and changes only T. It seeds 0.1% white noise, so every mode starts
+equal, and follows the two-lobed mode |c_2| on the GPU:
+
+| T | m = 2 | ring |
+|---|---|---|
+| 0 | grows, e-fold ≈ 32 | splits at t ≈ 330 |
+| 0.025 | grows | splits at t ≈ 600 |
+| 0.05 | grows, e-fold ≈ 67 | splits at t ≈ 670 (finer grid: ≈ 1000) |
+| 0.075 | grows briefly, stops at ~2·10⁻³ | whole at 1600 |
+| 0.1 | grows briefly, stops at ~5·10⁻⁴ | whole at 1600 (also on the finer grid, h = 0.4) |
+| 0.2 | does not grow (~5·10⁻⁵) | whole at 1600 |
+
+The lens switches the pinching instability off between T = 0.05 and 0.075. It is not a slower version of the
+same breakup: above the switch the mode stops growing. With T = 0.1 and TorusAstra's cos 2θ kick, the ring
+rides out kicks of 0.015, 0.02 and 0.025 (|c_2| stays near 0.08 to t = 1600) and breaks at 0.03. So the ring
+is **metastable**: linearly stable, but a big enough dent still tears it. The slow growth of |c_1| (up to 0.02)
+is the whole ring drifting off centre, not a deformation.
+
+![lens](lens.png)
+
 ## What it means, and what it does not
 
 - **Yes:** a field with only a conserved charge and a winding does select its own particle size, and the
   dynamics finds it from any start. The tension and circulation picture is right, quantitatively, in this
   model.
-- **No:** the circulation that sets the size also tears the ring apart. A spinning ring with one field is
-  only a long-lived state (about 25 turns), not a particle. This matches the general lore on spinning
+- **No, without the lens:** the circulation that sets the size also tears the ring apart (about 25 turns).
+- **Yes, with the lens:** when waves slow inside the dense field (T ≥ 0.075), the pinching mode stops growing
+  and the ring survives every test up to t = 1600, which is about 170 turns. Kicks above a threshold still
+  break it. This is the one place where self-lensing does something here that plain Q-balls cannot. This matches the general lore on spinning
   Q-balls as far as I know: the non-spinning ball is the ground state of each charge, and spinning ones
   decay into it.
 - **No shells:** nested rings either merge (same winding) or shatter (different windings). Nothing here
@@ -104,4 +130,6 @@ break more slowly.
     python evolve.py       # axisymmetric real time (1 min) -> runs/ax_*
     python ring3d.py       # full 3D (about 20 min) -> runs/r3_*
     python shells.py       # concentric rings, full 3D (about 20 min) -> runs/sh_*
+    python lens.py         # lensing sweep, needs CuPy for speed (about 10 min on an RTX 3060) -> runs/lens_*
+    python lens_figure.py
     python analyse.py; python figure.py
