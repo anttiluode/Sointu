@@ -1,2 +1,4 @@
 __pycache__/
 clocks/runs/
+inverse/*.npz
+inverse/*.npy

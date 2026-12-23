@@ -106,6 +106,10 @@ SointuAstra grew a PhiWorld core, a bubble of the other vacuum that beats below 
 
 The folder [clocks](clocks/README.md) places two of these cores side by side, with equal and with different beats. The pull follows their timing (in step attracts, opposite repels, with a range set by the beat), but the timing slips as they meet, and every pair except an exactly synchronised one bounces apart. No pair stayed bound.
 
+## Inverse hunt
+
+The folder [inverse](inverse/README.md) solves backwards from the first 200 zeros for the 1D medium that rings exactly at them. Such a medium exists and is easy to find, but it looks like the one made from random-matrix notes. The primes, clear in the zeros' staircase (lines at log 2, 3, 5, 7), do not show in its shape.
+
 ## What it means, and what it does not
 
 This matches the **family** of the zeta zeros, not the zeros themselves. Many chaotic systems with a time arrow land in the same family, whatever they are made of.
